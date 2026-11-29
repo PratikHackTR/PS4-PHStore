@@ -1,8 +1,56 @@
 {
   "version": 1,
   "name": "PHStore PS4",
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-11-29",
   "games": [
+    {
+      "id": "PH_PESvePatch_2021sade29kasim2026",
+      "title": "Pes 2021 PH-PatchLite - Pes21",
+      "platform": "ps4",
+      "turkish": true,
+      "genres": [
+        "Türkçe oyunlar",
+        "Sports",
+        "Football",
+        "Simulation"
+      ],
+      "art": {
+        "cover": "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/refs/heads/main/img/pes21PHLitepatch.png",
+        "coverFallbacks": [
+          "https://i.hizliresim.com/tx7i1jrq.png"
+        ],
+        "tint": "#2db528",
+        "hero": "https://i.hizliresim.com/rolnkkyh.png"
+      },
+      "releases": [
+        {
+          "url": "https://archive.org/download/burakph-phstore/PHStore/BaseGame%20Pes%202021%20CUSA18740.pkg",
+          "browserUrl": "https://archive.org/download/burakph-phstore/PHStore/BaseGame%20Pes%202021%20CUSA18740.pkg",
+          "filename": "BaseGame Pes 2021 CUSA18740.pkg",
+          "sizeBytes": 33071248179,
+          "format": "pkg",
+          "category": "game",
+          "label": "Ana oyun , PHLite yaması aşağıdadır ana oyunu indirin ardından aşağıdaki lite PHPatchi indirin eğer otomatik kurulmazsa konsol ana ekranındaki GoldHEN menüsünden Package installer'a girin ve oradan kurulumu gerçekleştirin",
+          "requiresBrowser": false,
+          "phstoreExpectedTitleId": "CUSA18740"
+        },
+        {
+          "url": "https://archive.org/download/burakph-phstore/PHStore/PHLite_CUSA18740_v01.53.pkg",
+          "browserUrl": "https://archive.org/download/burakph-phstore/PHStore/PHLite_CUSA18740_v01.53.pkg",
+          "filename": "PHLite_CUSA18740_v01.53.pkg",
+          "sizeBytes": 22544384000,
+          "format": "pkg",
+          "category": "patch",
+          "label": "Pes 2021 Liteversion PH Patch daha hafif orjinal Pes21i taşır sadece Kadrolar/Formalar veritabanı güncellenip Oyuncu yüzleri eklenip türkçe spiker getirilmiştir.",
+          "requiresBrowser": false,
+          "phstoreExpectedTitleId": "CUSA18740"
+        }
+      ],
+      "releaseDate": "2026-11-29",
+      "about": [
+        "Önce ana oyunu indirip kurun sonra Yamayı"
+      ]
+    },
     {
       "id": "Uncharted4",
       "title": "Uncharted 4",
