@@ -4,49 +4,38 @@
   "updatedAt": "2026-12-29T05:45:03Z",
   "games": [
     {
-      "id": "PHTest",
-      "title": "PHTest",
+      "id": "PLTB00000",
+      "title": "PlayTube (YouTube)",
       "platform": "ps4",
       "turkish": true,
       "genres": [
-        "Türkçe oyunlar",
-        "Sports"
+        "Apps",
+        "Video"
       ],
-      "developer": "PHStore",
-      "publisher": "PHTest",
+      "developer": "PlayTube",
+      "publisher": "PHStore",
       "releaseDate": "2026-12-29",
-      "sizeGb": 72.7,
-      "summary": "PHTest (Base: is.gd + Patch: Buzzheavier)",
+      "addedAt": "2026-12-29",
+      "sizeGb": 0.05,
+      "summary": "PS4 için PlayTube (YouTube) uygulaması.",
       "art": {
-        "cover": "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/refs/heads/main/img/PHPatch%20V2%20Neonmockup.png",
+        "cover": "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/refs/heads/main/img/PlayTube.png",
         "coverFallbacks": [
-          "https://i.hizliresim.com/rgbqbuhfu.png"
+          "https://i.hizliresim.com/sqlvoy2yd.png"
         ],
-        "tint": "#2db528",
-        "hero": "https://raw.githubusercontent.com/PratikHackTR/PS4-PHStore/refs/heads/main/img/PesPHPatch%20V2.jpg"
+        "tint": "#e11d48"
       },
       "releases": [
         {
-          "url": "https://is.gd/785RJj",
-          "browserUrl": "https://is.gd/785RJj",
-          "filename": "BaseGame_Pes2021_CUSA18740.pkg",
-          "sizeBytes": 33098891264,
+          "url": "https://is.gd/wVwh4c",
+          "browserUrl": "https://is.gd/wVwh4c",
+          "filename": "IV0001-PLTB00000_00-PLTB000000100000.pkg",
+          "sizeBytes": 54263808,
           "format": "pkg",
           "category": "game",
-          "label": "Base Game (is.gd Direct)",
+          "label": "PlayTube (YouTube) PKG",
           "requiresBrowser": false,
-          "phstoreExpectedTitleId": "CUSA18740"
-        },
-        {
-          "url": "https://buzzheavier.com/1fm5e6ruzcj8",
-          "browserUrl": "https://buzzheavier.com/1fm5e6ruzcj8",
-          "filename": "CUSA18740_01.65_Stadyum.pkg",
-          "sizeBytes": 44954484736,
-          "format": "pkg",
-          "category": "patch",
-          "label": "PHTest Patch (Buzzheavier)",
-          "requiresBrowser": true,
-          "phstoreExpectedTitleId": "CUSA18740"
+          "phstoreExpectedTitleId": "PLTB00000"
         }
       ]
     },
@@ -71,10 +60,10 @@
       },
       "releases": [
         {
-          "url": "https://archive.org/download/burakph-phstore/PHStore/BaseGame%20Pes%202021%20CUSA18740.pkg",
-          "browserUrl": "https://archive.org/download/burakph-phstore/PHStore/BaseGame%20Pes%202021%20CUSA18740.pkg",
+          "url": "https://is.gd/785RJj",
+          "browserUrl": "https://is.gd/785RJj",
           "filename": "BaseGame Pes 2021 CUSA18740.pkg",
-          "sizeBytes": 33071248179,
+          "sizeBytes": 33098891264,
           "format": "pkg",
           "category": "game",
           "label": "Ana oyun , PHLite yaması aşağıdadır ana oyunu indirin ardından aşağıdaki lite PHPatchi indirin eğer otomatik kurulmazsa konsol ana ekranındaki GoldHEN menüsünden Package installer'a girin ve oradan kurulumu gerçekleştirin",
@@ -82,14 +71,14 @@
           "phstoreExpectedTitleId": "CUSA18740"
         },
         {
-          "url": "https://archive.org/download/burakph-phstore/PHStore/CUSA18740_01.65_Stadyum.pkg",
-          "browserUrl": "https://archive.org/download/burakph-phstore/PHStore/CUSA18740_01.65_Stadyum.pkg",
+          "url": "https://buzzheavier.com/1fm5e6ruzcj8",
+          "browserUrl": "https://buzzheavier.com/1fm5e6ruzcj8",
           "filename": "CUSA18740_01.65_Stadyum.pkg",
           "sizeBytes": 44954484736,
           "format": "pkg",
           "category": "patch",
           "label": "Pes 2021 oyunu için geliştirilen Pes 2027 PH Patch yamasının 24 aralık 2026'da çıkan sürümüdür V1'deki bir çok hata giderilmiştir bir çok yenilik eklenmiştir.",
-          "requiresBrowser": false,
+          "requiresBrowser": true,
           "phstoreExpectedTitleId": "CUSA18740"
         }
       ],
@@ -102930,8 +102919,8 @@
     }
   ],
   "featured": [
-    "PHTest",
     "PesPHPatchV2_24aralik2026",
+    "PLTB00000",
     "SLUS66616",
     "PH_PESvePatch_2021sade29kasim2026",
     "PH-MinecraftReUp",
