@@ -156,6 +156,33 @@
             animation: fadeIn 0.4s ease-out forwards;
             opacity: 0;
         }
+
+        .lang-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .lang-btn {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            border-color: var(--accent-color);
+            background: var(--bg-hover);
+            color: var(--accent-color);
+        }
+
+        .lang-panel { display: none; }
+        .lang-panel.active { display: block; }
         
         .card:nth-child(1) { animation-delay: 0.1s; }
         .card:nth-child(2) { animation-delay: 0.2s; }
@@ -173,9 +200,65 @@
     <div class="container">
         <div class="header">
             <h1>PHStore Duyurular</h1>
+            <div class="lang-bar">
+                <button class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
+                <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+                <button class="lang-btn" data-lang="pt-BR" onclick="setLang('pt-BR')">Português (BR)</button>
+                <button class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
+                <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">العربية</button>
+            </div>
         </div>
 
         <div class="announcement-list">
+
+            <div class="card active">
+                <div class="card-header">
+                    <div class="card-title">PHStore V29 (02.83) — Yeni Dahili İndirme Motoru</div>
+                    <div class="card-date">29.12.2026</div>
+                </div>
+                <div class="card-body">
+                    <div class="lang-panel active" data-lang="tr">
+                        <p>PHStore V29 ile birlikte sıfırdan inşa edilen yeni dahili indirme motoru yayında.</p>
+                        <ul>
+                            <li><span class="highlight">Sıfırdan İnşa Edilen Yeni Motor:</span> Harici yardımcıya ihtiyaç duymadan uygulama içinden doğrudan bağlantı çözümleme ve indirme desteği eklendi.</li>
+                            <li><span class="highlight">Bağlantı Ayarları (8 / 16 / 32 / 64):</span> Ayarlar menüsünde varsayılan bağlantı sayısı <strong>16</strong> olarak güncellendi; <strong>32</strong> ve <strong>64</strong> bağlantı seçenekleri eklendi (32 ve 64 bazı sitelerde hata verebilir).</li>
+                            <li><span class="highlight">5 Dil Desteği:</span> Türkçe, English, Português (BR), Español ve العربية dilleri tam destekleniyor.</li>
+                        </ul>
+                    </div>
+                    <div class="lang-panel" data-lang="en">
+                        <p>PHStore V29 introduces a brand-new built-in download engine built from the ground up.</p>
+                        <ul>
+                            <li><span class="highlight">New Ground-Up Engine:</span> Added native in-app link resolution and downloading without needing external helpers.</li>
+                            <li><span class="highlight">Connection Settings (8 / 16 / 32 / 64):</span> Default connections updated to <strong>16</strong>, with <strong>32</strong> and <strong>64</strong> options added (32 and 64 may cause errors on some sites).</li>
+                            <li><span class="highlight">5 Languages:</span> Full support for Türkçe, English, Português (BR), Español, and العربية.</li>
+                        </ul>
+                    </div>
+                    <div class="lang-panel" data-lang="pt-BR">
+                        <p>O PHStore V29 traz um novo motor de download integrado, construído do zero.</p>
+                        <ul>
+                            <li><span class="highlight">Novo Motor do Zero:</span> Resolução e download nativos dentro do aplicativo, sem depender de ferramentas externas.</li>
+                            <li><span class="highlight">Configurações de Conexão (8 / 16 / 32 / 64):</span> Padrão atualizado para <strong>16</strong>, com opções de <strong>32</strong> e <strong>64</strong> (32 e 64 podem causar erros em alguns sites).</li>
+                            <li><span class="highlight">5 Idiomas:</span> Suporte completo para Türkçe, English, Português (BR), Español e العربية.</li>
+                        </ul>
+                    </div>
+                    <div class="lang-panel" data-lang="es">
+                        <p>PHStore V29 incluye un nuevo motor de descargas integrado construido desde cero.</p>
+                        <ul>
+                            <li><span class="highlight">Nuevo Motor desde Cero:</span> Resolución y descarga nativa dentro de la aplicación sin depender de asistentes externos.</li>
+                            <li><span class="highlight">Ajustes de Conexión (8 / 16 / 32 / 64):</span> Valor predeterminado actualizado a <strong>16</strong>, con opciones de <strong>32</strong> y <strong>64</strong> (32 y 64 pueden causar errores en algunos sitios).</li>
+                            <li><span class="highlight">5 Idiomas:</span> Soporte completo para Türkçe, English, Português (BR), Español y العربية.</li>
+                        </ul>
+                    </div>
+                    <div class="lang-panel" data-lang="ar" dir="rtl">
+                        <p>يقدّم PHStore V29 محرك تنزيل مدمجاً جديداً تم بناؤه من الصفر.</p>
+                        <ul>
+                            <li><span class="highlight">محرك جديد من الصفر:</span> تحليل الروابط والتنزيل مباشرة من داخل التطبيق دون الحاجة إلى أدوات خارجية.</li>
+                            <li><span class="highlight">إعدادات الاتصال (8 / 16 / 32 / 64):</span> تم تحديث الافتراضي إلى <strong>16</strong> مع إضافة خياري <strong>32</strong> و<strong>64</strong> (قد يسبب 32 و64 أخطاء في بعض المواقع).</li>
+                            <li><span class="highlight">دعم 5 لغات:</span> دعم كامل للغات Türkçe وEnglish وPortuguês (BR) وEspañol والعربية.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
             <div class="card">
                 <div class="card-header">
@@ -400,6 +483,15 @@
 
     <!-- Uygulama içi klavye/d-pad ile gezinme için ufak bir script -->
     <script>
+        function setLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(function(btn) {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+            document.querySelectorAll('.lang-panel').forEach(function(panel) {
+                panel.classList.toggle('active', panel.getAttribute('data-lang') === lang);
+            });
+        }
+
         // Basit bir D-Pad (Yön Tuşları) navigasyon simülasyonu
         // Homebrew uygulamanızda webview kullanıyorsanız bu script kartlar arasında gezinmeyi sağlar
         document.addEventListener('keydown', function(e) {
