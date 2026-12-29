@@ -28,8 +28,7 @@
             color: var(--text-main);
             line-height: 1.6;
             padding: 20px;
-            /* Tarayıcı scrollbar'ını gizle (konsol hissiyatı için) */
-            scrollbar-width: none; 
+            scrollbar-width: none;
         }
 
         body::-webkit-scrollbar {
@@ -44,7 +43,9 @@
         /* Üst Başlık Alanı */
         .header {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
+            gap: 12px;
             margin-bottom: 30px;
             padding-bottom: 15px;
             border-bottom: 2px solid var(--border-color);
@@ -68,6 +69,30 @@
             border-radius: 4px;
         }
 
+        .lang-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .lang-btn {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            border-color: var(--accent-color);
+            background: var(--bg-hover);
+            color: var(--accent-color);
+        }
+
         /* Duyuru Kart Tasarımı */
         .announcement-list {
             display: flex;
@@ -85,7 +110,6 @@
             overflow: hidden;
         }
 
-        /* Konsol tarzı focus/hover efekti */
         .card:hover, .card.active {
             border-color: var(--accent-color);
             transform: translateY(-2px);
@@ -96,6 +120,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             margin-bottom: 15px;
         }
 
@@ -112,6 +137,7 @@
             padding: 4px 10px;
             border-radius: 20px;
             border: 1px solid var(--border-color);
+            white-space: nowrap;
         }
 
         .card-body {
@@ -141,7 +167,6 @@
             font-weight: 600;
         }
 
-        /* Bilgi Kutusu (Maliyet ve Durum Açıklaması) */
         .info-box {
             background: rgba(89, 225, 195, 0.05);
             border-left: 4px solid var(--accent-color);
@@ -151,39 +176,11 @@
             font-size: 14px;
         }
 
-        /* Animasyon */
         .card {
             animation: fadeIn 0.4s ease-out forwards;
             opacity: 0;
         }
 
-        .lang-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-left: auto;
-        }
-
-        .lang-btn {
-            background: var(--bg-panel);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
-        }
-
-        .lang-btn:hover, .lang-btn.active {
-            border-color: var(--accent-color);
-            background: var(--bg-hover);
-            color: var(--accent-color);
-        }
-
-        .lang-panel { display: none; }
-        .lang-panel.active { display: block; }
-        
         .card:nth-child(1) { animation-delay: 0.1s; }
         .card:nth-child(2) { animation-delay: 0.2s; }
         .card:nth-child(3) { animation-delay: 0.3s; }
@@ -192,14 +189,13 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
     </style>
 </head>
 <body>
 
     <div class="container">
         <div class="header">
-            <h1>PHStore Duyurular</h1>
+            <h1 id="page-title">PHStore Duyurular</h1>
             <div class="lang-bar">
                 <button class="lang-btn active" data-lang="tr" onclick="setLang('tr')">Türkçe</button>
                 <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
@@ -211,59 +207,25 @@
 
         <div class="announcement-list">
 
-            <div class="card active">
+            <div class="card active" data-card-id="v29">
                 <div class="card-header">
                     <div class="card-title">PHStore V29 (02.83) — Yeni Dahili İndirme Motoru</div>
                     <div class="card-date">29.12.2026</div>
                 </div>
                 <div class="card-body">
-                    <div class="lang-panel active" data-lang="tr">
-                        <p>PHStore V29 ile birlikte sıfırdan inşa edilen yeni dahili indirme motoru yayında.</p>
-                        <ul>
-                            <li><span class="highlight">Sıfırdan İnşa Edilen Yeni Motor:</span> Harici yardımcıya ihtiyaç duymadan uygulama içinden doğrudan bağlantı çözümleme ve indirme desteği eklendi.</li>
-                            <li><span class="highlight">Bağlantı Ayarları (8 / 16 / 32 / 64):</span> Ayarlar menüsünde varsayılan bağlantı sayısı <strong>16</strong> olarak güncellendi; <strong>32</strong> ve <strong>64</strong> bağlantı seçenekleri eklendi (32 ve 64 bazı sitelerde hata verebilir).</li>
-                            <li><span class="highlight">5 Dil Desteği:</span> Türkçe, English, Português (BR), Español ve العربية dilleri tam destekleniyor.</li>
-                        </ul>
-                    </div>
-                    <div class="lang-panel" data-lang="en">
-                        <p>PHStore V29 introduces a brand-new built-in download engine built from the ground up.</p>
-                        <ul>
-                            <li><span class="highlight">New Ground-Up Engine:</span> Added native in-app link resolution and downloading without needing external helpers.</li>
-                            <li><span class="highlight">Connection Settings (8 / 16 / 32 / 64):</span> Default connections updated to <strong>16</strong>, with <strong>32</strong> and <strong>64</strong> options added (32 and 64 may cause errors on some sites).</li>
-                            <li><span class="highlight">5 Languages:</span> Full support for Türkçe, English, Português (BR), Español, and العربية.</li>
-                        </ul>
-                    </div>
-                    <div class="lang-panel" data-lang="pt-BR">
-                        <p>O PHStore V29 traz um novo motor de download integrado, construído do zero.</p>
-                        <ul>
-                            <li><span class="highlight">Novo Motor do Zero:</span> Resolução e download nativos dentro do aplicativo, sem depender de ferramentas externas.</li>
-                            <li><span class="highlight">Configurações de Conexão (8 / 16 / 32 / 64):</span> Padrão atualizado para <strong>16</strong>, com opções de <strong>32</strong> e <strong>64</strong> (32 e 64 podem causar erros em alguns sites).</li>
-                            <li><span class="highlight">5 Idiomas:</span> Suporte completo para Türkçe, English, Português (BR), Español e العربية.</li>
-                        </ul>
-                    </div>
-                    <div class="lang-panel" data-lang="es">
-                        <p>PHStore V29 incluye un nuevo motor de descargas integrado construido desde cero.</p>
-                        <ul>
-                            <li><span class="highlight">Nuevo Motor desde Cero:</span> Resolución y descarga nativa dentro de la aplicación sin depender de asistentes externos.</li>
-                            <li><span class="highlight">Ajustes de Conexión (8 / 16 / 32 / 64):</span> Valor predeterminado actualizado a <strong>16</strong>, con opciones de <strong>32</strong> y <strong>64</strong> (32 y 64 pueden causar errores en algunos sitios).</li>
-                            <li><span class="highlight">5 Idiomas:</span> Soporte completo para Türkçe, English, Português (BR), Español y العربية.</li>
-                        </ul>
-                    </div>
-                    <div class="lang-panel" data-lang="ar" dir="rtl">
-                        <p>يقدّم PHStore V29 محرك تنزيل مدمجاً جديداً تم بناؤه من الصفر.</p>
-                        <ul>
-                            <li><span class="highlight">محرك جديد من الصفر:</span> تحليل الروابط والتنزيل مباشرة من داخل التطبيق دون الحاجة إلى أدوات خارجية.</li>
-                            <li><span class="highlight">إعدادات الاتصال (8 / 16 / 32 / 64):</span> تم تحديث الافتراضي إلى <strong>16</strong> مع إضافة خياري <strong>32</strong> و<strong>64</strong> (قد يسبب 32 و64 أخطاء في بعض المواقع).</li>
-                            <li><span class="highlight">دعم 5 لغات:</span> دعم كامل للغات Türkçe وEnglish وPortuguês (BR) وEspañol والعربية.</li>
-                        </ul>
-                    </div>
+                    <p>PHStore V29 ile birlikte sıfırdan inşa edilen yeni dahili indirme motoru yayında.</p>
+                    <ul>
+                        <li><span class="highlight">Sıfırdan İnşa Edilen Yeni Motor:</span> Harici yardımcıya ihtiyaç duymadan uygulama içinden doğrudan bağlantı çözümleme ve indirme desteği eklendi.</li>
+                        <li><span class="highlight">Bağlantı Ayarları (8 / 16 / 32 / 64):</span> Ayarlar menüsünde varsayılan bağlantı sayısı <strong>16</strong> olarak güncellendi; <strong>32</strong> ve <strong>64</strong> bağlantı seçenekleri eklendi (32 ve 64 bazı sitelerde hata verebilir).</li>
+                        <li><span class="highlight">5 Dil Desteği:</span> Türkçe, English, Português (BR), Español ve العربية dilleri tam destekleniyor.</li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="free">
                 <div class="card-header">
-                    <div class="card-title">BU PROGRAM TAMAMEN ÜCRETSİZDİR PARA VERDİYSENİZ DOLANDIRILDINIZ </div>
-                    <div class="card-date"> ÖNEMLİ BİLGİLENDİRME</div>
+                    <div class="card-title">BU PROGRAM TAMAMEN ÜCRETSİZDİR PARA VERDİYSENİZ DOLANDIRILDINIZ</div>
+                    <div class="card-date">ÖNEMLİ BİLGİLENDİRME</div>
                 </div>
                 <div class="card-body">
                     <p>Bu tamamen gönüllülük esaslı bir projedir ve hiç bir yerde para ile satılmamaktadır tamamen ücretsizdir</p>
@@ -273,7 +235,7 @@
                 </div>
             </div>
 
-            <div class="card active">
+            <div class="card" data-card-id="cat25">
                 <div class="card-header">
                     <div class="card-title">Katalog Güncellemesi</div>
                     <div class="card-date">25.12.2026</div>
@@ -283,7 +245,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="v20">
                 <div class="card-header">
                     <div class="card-title">PHStore V20 (02.74) Performans ve Arayüz Güncellemesi</div>
                     <div class="card-date">25.12.2026</div>
@@ -291,13 +253,13 @@
                 <div class="card-body">
                     <p>Açılıştaki siyah ekran gecikmesi giderildi ve İndirmeler ekranındaki torrent paneli yenilendi.</p>
                     <ul>
-                        <li><span class="highlight">Hızlı Açılış & Yükleme Ekranı:</span> Önbelleklenmiş katalog artık her açılışta baştan doğrulanmak yerine doğrudan hızlı biçimde yükleniyor. İlk açılış anında siyah ekran yerine yükleme ekranı gösteriliyor.</li>
+                        <li><span class="highlight">Hızlı Açılış &amp; Yükleme Ekranı:</span> Önbelleklenmiş katalog artık her açılışta baştan doğrulanmak yerine doğrudan hızlı biçimde yükleniyor. İlk açılış anında siyah ekran yerine yükleme ekranı gösteriliyor.</li>
                         <li><span class="highlight">Yeni Torrent İndirme Paneli:</span> İndirmeler ekranındaki <strong>Dahili Torrent İndirme Motoru</strong> paneli büyütülüp detaylandırıldı (durum rozeti, ilerleme çubuğu, indirilen/toplam boyut, hız, eş sayısı ve belirgin kontrol butonları).</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="v19">
                 <div class="card-header">
                     <div class="card-title">PHStore V19 (02.73) Güncelleme</div>
                     <div class="card-date">24.12.2026</div>
@@ -311,7 +273,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="v18">
                 <div class="card-header">
                     <div class="card-title">PHStore V18 (02.72) Güncelleme İyileştirmesi</div>
                     <div class="card-date">20.12.2026</div>
@@ -325,7 +287,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="v17">
                 <div class="card-header">
                     <div class="card-title">PHStore V17 (02.71) Mini Güncelleme</div>
                     <div class="card-date">20.12.2026</div>
@@ -339,7 +301,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="v16">
                 <div class="card-header">
                     <div class="card-title">PHStore V16 (02.70) Büyük Güncelleme</div>
                     <div class="card-date">20.12.2026</div>
@@ -358,68 +320,68 @@
                     </div>
                 </div>
             </div>
-            <div class="card">
+
+            <div class="card" data-card-id="nov26a">
                 <div class="card-header">
-                    <div class="card-title">PHStore V2 26.11.2026 Catalog & PHStore Update</div>
+                    <div class="card-title">PHStore V2 26.11.2026 Catalog &amp; PHStore Update</div>
                     <div class="card-date">OYUN KATALOĞU hk.</div>
                 </div>
                 <div class="card-body">
                     <p>Aşağıda Yeni eklenen ve upload listesinde olan oyunları görebilirsiniz</p>
                     <ul>
-                        <li>Uncharted 4<p style="color: green;">Eklendi</p> </li>
-                        <li>God of War Ragnarök (TR ALTYAZI , Dublaj ileride eklenecek)<p style="color: green;">Eklendi</p> </li>
+                        <li>Uncharted 4<p style="color: green;">Eklendi</p></li>
+                        <li>God of War Ragnarök (TR ALTYAZI , Dublaj ileride eklenecek)<p style="color: green;">Eklendi</p></li>
                     </ul>
                     <p>Bunlar şu an Upload edilmeye çalışılan oyunlar !</p>
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="nov26b">
                 <div class="card-header">
-                    <div class="card-title">PHStore V2 26.11.2026 Catalog & PHStore Update</div>
+                    <div class="card-title">PHStore V2 26.11.2026 Catalog &amp; PHStore Update</div>
                     <div class="card-date">OYUN KATALOĞU hk.</div>
                 </div>
                 <div class="card-body">
                     <p>Aşağıda Yeni eklenen ve upload listesinde olan oyunları görebilirsiniz</p>
                     <ul>
-                        <li>Marvel's Spider-Man 1<p style="color: green;">Eklendi</p> </li>
-                        <li>Minecraft <p style="color: green;">Eklendi</p> </li>
-                        <li>The Last Of US 1 ve 2 - <p style="color: red;">Upload listesinde </p></li>
-                        <li>Uncharted 1-4 ve ara oyun <p style="color: red;">Upload Listesinde</p> </li>
-                        <li>Pes 2021 + yalnızca transfer  <p style="color: red;"> Upload listesinde</p></li>
+                        <li>Marvel's Spider-Man 1<p style="color: green;">Eklendi</p></li>
+                        <li>Minecraft<p style="color: green;">Eklendi</p></li>
+                        <li>The Last Of US 1 ve 2 - <p style="color: red;">Upload listesinde</p></li>
+                        <li>Uncharted 1-4 ve ara oyun<p style="color: red;">Upload Listesinde</p></li>
+                        <li>Pes 2021 + yalnızca transfer<p style="color: red;">Upload listesinde</p></li>
                     </ul>
                     <p>Bunlar şu an Upload edilmeye çalışılan oyunlar !</p>
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" data-card-id="nov13a">
                 <div class="card-header">
-                    <div class="card-title">PHStore V2 13.11.2026 Catalog & PHStore Update </div>
-                    <div class="card-date"> ÖNEMLİ BİLGİLENDİRME</div>
+                    <div class="card-title">PHStore V2 13.11.2026 Catalog &amp; PHStore Update</div>
+                    <div class="card-date">ÖNEMLİ BİLGİLENDİRME</div>
                 </div>
                 <div class="card-body">
                     <p>Aşağıda Yeni eklenen ve upload listesinde olan oyunları görebilirsiniz</p>
                     <ul>
-                        <li>GTA 5 <p style="color: green;">Eklendi</p></li>
-                        <li>Crysis 1 <p style="color: green;">Eklendi</p></li>
-                        <li>Hogwarts Legacy Türkçe Dublaj <p style="color: green;">Eklendi</p></li>
-                        <li>Pes 2021 PH Patch  <p style="color: green;">Eklendi</p></li>
-                        <li>Red Dead Redemption 2 + TR Yama <p style="color: green;">Eklendi</p></li>
-                        <li>God Of War + TR Yama <p style="color: green;">Eklendi</p> </li>
-                        <li>FC 27 <p style="color: green;">Eklendi</p></li>
-                        <li>Pes27 (PS2toPS4) <p style="color: green;">Eklendi</p> </li>
-                        <li>The Last Of US 1 ve 2 - <p style="color: red;">Upload listesinde </p></li>
-                        <li>Uncharted 1-4 ve ara oyun <p style="color: red;">Upload Listesinde</p> </li>
-                        <li>Pes 2021 + yalnızca transfer  <p style="color: red;"> Upload listesinde</p></li>
+                        <li>GTA 5<p style="color: green;">Eklendi</p></li>
+                        <li>Crysis 1<p style="color: green;">Eklendi</p></li>
+                        <li>Hogwarts Legacy Türkçe Dublaj<p style="color: green;">Eklendi</p></li>
+                        <li>Pes 2021 PH Patch<p style="color: green;">Eklendi</p></li>
+                        <li>Red Dead Redemption 2 + TR Yama<p style="color: green;">Eklendi</p></li>
+                        <li>God Of War + TR Yama<p style="color: green;">Eklendi</p></li>
+                        <li>FC 27<p style="color: green;">Eklendi</p></li>
+                        <li>Pes27 (PS2toPS4)<p style="color: green;">Eklendi</p></li>
+                        <li>The Last Of US 1 ve 2 - <p style="color: red;">Upload listesinde</p></li>
+                        <li>Uncharted 1-4 ve ara oyun<p style="color: red;">Upload Listesinde</p></li>
+                        <li>Pes 2021 + yalnızca transfer<p style="color: red;">Upload listesinde</p></li>
                     </ul>
                     <p>Bunlar şu an Upload edilmeye çalışılan oyunlar !</p>
                 </div>
             </div>
 
-
-            <div class="card">
+            <div class="card" data-card-id="nov13b">
                 <div class="card-header">
-                    <div class="card-title">PHStore V2 13.11.2026 Catalog & PHStore Update </div>
-                    <div class="card-date"> ÖNEMLİ BİLGİLENDİRME</div>
+                    <div class="card-title">PHStore V2 13.11.2026 Catalog &amp; PHStore Update</div>
+                    <div class="card-date">ÖNEMLİ BİLGİLENDİRME</div>
                 </div>
                 <div class="card-body">
                     <p>Öncelikle Githubdan programın yeni versiyonu çıktı konsol içerisinden otomatik update sistemi eklendi daha sonraları tekrar tekrar indirmemeniz için bu sürümü yükleyin gelecek güncellemelerde sorun yaşamamak adına</p>
@@ -428,18 +390,16 @@
                     <p>Bunlar şu an Upload edilmeye çalışılan oyunlar !</p>
                 </div>
             </div>
-            
-            <!-- Duyuru 1 -->
-            <div class="card">
+
+            <div class="card" data-card-id="missing">
                 <div class="card-header">
                     <div class="card-title">Olmayan Oyunlar ve Bazı Durumlar</div>
                     <div class="card-date">Bilgilendirme</div>
                 </div>
                 <div class="card-body">
                     <p>Herkese merhaba şimdilik katalogda bulamadığınız oyunlar ve indirme linkleri hakkında , Durumu şeffaf bir şekilde sizinle paylaşmak istiyorum.</p>
-                    
                     <p>Bildiğiniz üzere oyunları doğrudan indirebileceğiniz <span class="highlight">"direct-link"</span> alanları oluşturmak ciddi sunucu ve trafik maliyetleri doğuruyor. Ne yazık ki şu anki şartlarda bu masrafları karşılayacak bir durumum yok ve bu insanlar ücretsiz oyunlara yamalra erişsin diye yaptığım tamamen hobisel bedava bir uygulama. Bu yüzden, internette hali hazırda kullanıcılar tarafından paylaşılmış olan linkleri toparlayarak kataloğa ekleyebiliyorum.</p>
-                    <p> Öte yandan ben kendi Türkçe yamalarımı paylaşmak için bir çözüm arayacağım ancak başka yama yapımcıları nedenini bilmiyorum ama çalıp parayla satanlar dururken bana yamalarını paylaşmamı istemedikleri için emeklerine saygısızlık ve emek hırsızlığı olarak gördüklerini söyledikleri için internette ücretsiz paylaşılmış ve hatta parayla bazılarının satmasına rağmen benim yaptığım bu ücretsiz paylaşımlardan (hiçbir yamayı da ben yaptım diye üstüne çöreklenmedim kendi yapmadığım yamaların) ama kısacası bu durumdan rahatsız olduklarını dile getirdikleri için anlayışla kararlarına ve isteklerine saygı duyduğumu belirtirim neticede onların haklı el emeği dolayısıyla bu yamaların hepsi kaldırıldı. İlerde kendi hostum/cdn'im olduğu taktirde Türkçe yama arşivini büyütebiliriz şu anlık webarchive ağırlıklı olacak işler </p>
+                    <p>Öte yandan ben kendi Türkçe yamalarımı paylaşmak için bir çözüm arayacağım ancak başka yama yapımcıları nedenini bilmiyorum ama çalıp parayla satanlar dururken bana yamalarını paylaşmamı istemedikleri için emeklerine saygısızlık ve emek hırsızlığı olarak gördüklerini söyledikleri için internette ücretsiz paylaşılmış ve hatta parayla bazılarının satmasına rağmen benim yaptığım bu ücretsiz paylaşımlardan (hiçbir yamayı da ben yaptım diye üstüne çöreklenmedim kendi yapmadığım yamaların) ama kısacası bu durumdan rahatsız olduklarını dile getirdikleri için anlayışla kararlarına ve isteklerine saygı duyduğumu belirtirim neticede onların haklı el emeği dolayısıyla bu yamaların hepsi kaldırıldı. İlerde kendi hostum/cdn'im olduğu taktirde Türkçe yama arşivini büyütebiliriz şu anlık webarchive ağırlıklı olacak işler</p>
                     <div class="info-box">
                         <p><strong>Gelecek Planları ve Alternatif Çözümler:</strong></p>
                         <p>Kataloğa daha fazla oyun eklemeyi çok istiyorum ancak mevcut durumda bunu yapamıyorum. Bu sorunu aşmak için alternatif çözüm yolları arıyorum (farklı barındırma yöntemleri, topluluk destekli link havuzları vb.). Bu süreçte anlayışınız için teşekkür ederim. Yeni oyunlar ve stabil linkler eklendikçe buradan duyurmaya devam edeceğim.</p>
@@ -448,8 +408,8 @@
                     <p><strong>Kendi yaptığı yamayı ekletmek isteyenler iletişime geçebilir</strong></p>
                 </div>
             </div>
-            <!-- Duyuru 2 -->
-            <div class="card">
+
+            <div class="card" data-card-id="v2open">
                 <div class="card-header">
                     <div class="card-title">PHStore V2 Açıldı</div>
                     <div class="card-date">Güncelleme</div>
@@ -466,56 +426,166 @@
                 </div>
             </div>
 
-           <!-- Duyuru 3 -->
-            <div class="card active">
+            <div class="card" data-card-id="nov04">
                 <div class="card-header">
                     <div class="card-title">04.11.2026 Duyuru Paneli eklendi</div>
                     <div class="card-date">Yeni</div>
                 </div>
                 <div class="card-body">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p>Duyuru paneli aktif edildi.</p>
                 </div>
             </div>
 
         </div>
     </div>
 
-    <!-- Uygulama içi klavye/d-pad ile gezinme için ufak bir script -->
     <script>
+        const I18N = {
+            pageTitle: {
+                tr: 'PHStore Duyurular',
+                en: 'PHStore Announcements',
+                'pt-BR': 'Anúncios do PHStore',
+                es: 'Anuncios de PHStore',
+                ar: 'إعلانات PHStore'
+            },
+            cards: {
+                v29: {
+                    en: ['PHStore V29 (02.83) — New Built-in Download Engine', '29.12.2026', '<p>PHStore V29 introduces a brand-new built-in download engine built from the ground up.</p><ul><li><span class="highlight">New Ground-Up Engine:</span> Added native in-app link resolution and downloading without needing external helpers.</li><li><span class="highlight">Connection Settings (8 / 16 / 32 / 64):</span> Default connections updated to <strong>16</strong>, with <strong>32</strong> and <strong>64</strong> options added (32 and 64 may cause errors on some sites).</li><li><span class="highlight">5 Languages:</span> Full support for Türkçe, English, Português (BR), Español, and العربية.</li></ul>'],
+                    'pt-BR': ['PHStore V29 (02.83) — Novo Motor de Download Integrado', '29.12.2026', '<p>O PHStore V29 traz um novo motor de download integrado, construído do zero.</p><ul><li><span class="highlight">Novo Motor do Zero:</span> Resolução e download nativos dentro do aplicativo, sem depender de ferramentas externas.</li><li><span class="highlight">Configurações de Conexão (8 / 16 / 32 / 64):</span> Padrão atualizado para <strong>16</strong>, com opções de <strong>32</strong> e <strong>64</strong> (32 e 64 podem causar erros em alguns sites).</li><li><span class="highlight">5 Idiomas:</span> Suporte completo para Türkçe, English, Português (BR), Español e العربية.</li></ul>'],
+                    es: ['PHStore V29 (02.83) — Nuevo Motor de Descargas Integrado', '29.12.2026', '<p>PHStore V29 incluye un nuevo motor de descargas integrado construido desde cero.</p><ul><li><span class="highlight">Nuevo Motor desde Cero:</span> Resolución y descarga nativa dentro de la aplicación sin depender de asistentes externos.</li><li><span class="highlight">Ajustes de Conexión (8 / 16 / 32 / 64):</span> Valor predeterminado actualizado a <strong>16</strong>, con opciones de <strong>32</strong> y <strong>64</strong> (32 y 64 pueden causar errores en algunos sitios).</li><li><span class="highlight">5 Idiomas:</span> Soporte completo para Türkçe, English, Português (BR), Español y العربية.</li></ul>'],
+                    ar: ['PHStore V29 (02.83) — محرك تنزيل مدمج جديد', '29.12.2026', '<p>يقدّم PHStore V29 محرك تنزيل مدمجاً جديداً تم بناؤه من الصفر.</p><ul><li><span class="highlight">محرك جديد من الصفر:</span> تحليل الروابط والتنزيل مباشرة من داخل التطبيق دون الحاجة إلى أدوات خارجية.</li><li><span class="highlight">إعدادات الاتصال (8 / 16 / 32 / 64):</span> تم تحديث الافتراضي إلى <strong>16</strong> مع إضافة خياري <strong>32</strong> و<strong>64</strong> (قد يسبب 32 و64 أخطاء في بعض المواقع).</li><li><span class="highlight">دعم 5 لغات:</span> دعم كامل للغات Türkçe وEnglish وPortuguês (BR) وEspañol والعربية.</li></ul>']
+                },
+                free: {
+                    en: ['THIS PROGRAM IS COMPLETELY FREE — IF YOU PAID FOR IT, YOU WERE SCAMMED', 'IMPORTANT NOTICE', '<p>This is a purely volunteer-based project and is not sold anywhere; it is 100% free.</p><ul><li><p style="color: green;">I have heard and seen reports of people selling it: this program is strictly free. If someone charged you for it, you were scammed. Announcements are below.</p></li></ul>'],
+                    'pt-BR': ['ESTE PROGRAMA É TOTALMENTE GRATUITO — SE VOCÊ PAGOU POR ELE, FOI ENGANADO', 'AVISO IMPORTANTE', '<p>Este é um projeto totalmente voluntário e não é vendido em nenhum lugar; é 100% gratuito.</p><ul><li><p style="color: green;">Recebi relatos de pessoas vendendo este aplicativo: ele é totalmente gratuito. Se alguém cobrou por ele, você caiu em um golpe. Os anúncios estão abaixo.</p></li></ul>'],
+                    es: ['ESTE PROGRAMA ES TOTALMENTE GRATUITO — SI PAGASTE POR ÉL, TE ESTAFARON', 'AVISO IMPORTANTE', '<p>Este es un proyecto totalmente voluntario y no se vende en ningún sitio; es 100% gratuito.</p><ul><li><p style="color: green;">He visto reportes de gente vendiéndolo: este programa es totalmente gratuito. Si alguien te cobró por él, te estafaron. Los anuncios están abajo.</p></li></ul>'],
+                    ar: ['هذا البرنامج مجاني تماماً — إذا دفعت مقابله فقد تعرضت للاحتيال', 'تنبيه مهم', '<p>هذا المشروع تطوعي بالكامل ولا يُباع في أي مكان، وهو مجاني 100%.</p><ul><li><p style="color: green;">سمعت ورأيت من يبيعه: هذا البرنامج مجاني تماماً، وإذا باعه لك أحد مقابل المال فقد تعرضت للاحتيال. الإعلانات بالأسفل.</p></li></ul>']
+                },
+                cat25: {
+                    en: ['Catalog Update', '25.12.2026', '<p><span class="highlight">219 new games</span> added.</p>'],
+                    'pt-BR': ['Atualização do Catálogo', '25.12.2026', '<p><span class="highlight">219 novos jogos</span> adicionados.</p>'],
+                    es: ['Actualización del Catálogo', '25.12.2026', '<p><span class="highlight">219 nuevos juegos</span> añadidos.</p>'],
+                    ar: ['تحديث الكتالوج', '25.12.2026', '<p>تمت إضافة <span class="highlight">219 لعبة جديدة</span>.</p>']
+                },
+                v20: {
+                    en: ['PHStore V20 (02.74) Performance &amp; UI Update', '25.12.2026', '<p>Fixed the startup black-screen delay and redesigned the torrent panel on the Downloads screen.</p><ul><li><span class="highlight">Fast Startup &amp; Loading Screen:</span> Cached catalog loads directly instead of re-verifying on every launch, showing a loading screen instead of a black screen.</li><li><span class="highlight">New Torrent Download Panel:</span> Expanded the <strong>Built-in Torrent Download Engine</strong> panel with status badge, progress bar, downloaded/total size, speed, peer count, and clear controls.</li></ul>'],
+                    'pt-BR': ['PHStore V20 (02.74) Atualização de Desempenho e Interface', '25.12.2026', '<p>Corrigido o atraso de tela preta na inicialização e renovado o painel de torrent na tela de Downloads.</p><ul><li><span class="highlight">Inicialização Rápida e Tela de Carregamento:</span> O catálogo em cache carrega diretamente sem revalidar tudo a cada abertura, exibindo uma tela de carregamento.</li><li><span class="highlight">Novo Painel de Torrent:</span> O painel do <strong>Motor de Torrent Integrado</strong> foi ampliado com selo de status, barra de progresso, tamanho baixado/total, velocidade, pares e botões claros.</li></ul>'],
+                    es: ['PHStore V20 (02.74) Actualización de Rendimiento e Interfaz', '25.12.2026', '<p>Se corrigió el retraso de pantalla negra al iniciar y se renovó el panel de torrent en Descargas.</p><ul><li><span class="highlight">Inicio Rápido y Pantalla de Carga:</span> El catálogo en caché se carga directamente sin revalidarse cada vez, mostrando una pantalla de carga.</li><li><span class="highlight">Nuevo Panel de Torrent:</span> Se amplió el panel del <strong>Motor de Torrent Integrado</strong> con estado, barra de progreso, tamaño descargado/total, velocidad, pares y controles claros.</li></ul>'],
+                    ar: ['تحديث الأداء والواجهة PHStore V20 (02.74)', '25.12.2026', '<p>تم إصلاح تأخير الشاشة السوداء عند التشغيل وتحديث لوحة التورنت في شاشة التنزيلات.</p><ul><li><span class="highlight">تشغيل سريع وشاشة تحميل:</span> يتم تحميل الكتالوج المخزن مؤقتاً مباشرة مع عرض شاشة تحميل بدلاً من الشاشة السوداء.</li><li><span class="highlight">لوحة تورنت جديدة:</span> تم توسيع لوحة <strong>محرك التورنت المدمج</strong> مع شارة الحالة وشريط التقدم والحجم والسرعة وعدد الأقران وأزرار التحكم.</li></ul>']
+                },
+                v19: {
+                    en: ['PHStore V19 (02.73) Update', '24.12.2026', '<p>Added inline image support in game descriptions and updated the catalog.</p><ul><li><span class="highlight">Inline Description Images:</span> Image links (URL, Markdown, or <code>[img]</code>) in descriptions now render directly instead of as QR codes.</li><li><span class="highlight">Catalog Update:</span> Added <strong>Pes 2027 PH Patch V2</strong> (Dec 24, 2026).</li></ul>'],
+                    'pt-BR': ['Atualização PHStore V19 (02.73)', '24.12.2026', '<p>Suporte a imagens nas descrições dos jogos e atualização do catálogo.</p><ul><li><span class="highlight">Imagens na Descrição:</span> Links de imagem (URL, Markdown ou <code>[img]</code>) agora aparecem diretamente na descrição em vez de QR code.</li><li><span class="highlight">Atualização do Catálogo:</span> Adicionado <strong>Pes 2027 PH Patch V2</strong> (24 de dez de 2026).</li></ul>'],
+                    es: ['Actualización PHStore V19 (02.73)', '24.12.2026', '<p>Soporte de imágenes en descripciones de juegos y actualización del catálogo.</p><ul><li><span class="highlight">Imágenes en la Descripción:</span> Los enlaces de imagen (URL, Markdown o <code>[img]</code>) ahora se muestran directamente en lugar de como códigos QR.</li><li><span class="highlight">Actualización del Catálogo:</span> Se añadió <strong>Pes 2027 PH Patch V2</strong> (24 de dic de 2026).</li></ul>'],
+                    ar: ['تحديث PHStore V19 (02.73)', '24.12.2026', '<p>دعم عرض الصور داخل وصف الألعاب وتحديث الكتالوج.</p><ul><li><span class="highlight">صور داخل الوصف:</span> تظهر روابط الصور (URL أو Markdown أو <code>[img]</code>) مباشرة بدلاً من رمز QR.</li><li><span class="highlight">تحديث الكتالوج:</span> تمت إضافة <strong>Pes 2027 PH Patch V2</strong> (24 ديسمبر 2026).</li></ul>']
+                },
+                v18: {
+                    en: ['PHStore V18 (02.72) Updater Improvement', '20.12.2026', '<p>The auto-update system now uses PS4’s native background downloader (BGFT).</p><ul><li><span class="highlight">Background Update (BGFT):</span> When a new version is detected, the package is added directly to the PS4 Downloads queue. Simply close PHStore after it finishes and it installs automatically without opening GoldHEN.</li><li><span class="highlight">Fallback Flow:</span> If BGFT enqueueing fails, it automatically falls back to in-app download.</li></ul>'],
+                    'pt-BR': ['PHStore V18 (02.72) Melhoria na Atualização', '20.12.2026', '<p>O sistema de atualização automática agora usa o downloader nativo em segundo plano do PS4 (BGFT).</p><ul><li><span class="highlight">Atualização em Segundo Plano (BGFT):</span> Ao detectar uma nova versão, o pacote vai direto para a fila de Downloads do PS4. Ao concluir, basta fechar o PHStore para instalar automaticamente.</li><li><span class="highlight">Fluxo Alternativo:</span> Se o BGFT falhar, o download continua dentro do aplicativo.</li></ul>'],
+                    es: ['PHStore V18 (02.72) Mejora de Actualización', '20.12.2026', '<p>El sistema de actualización automática ahora utiliza el descargador nativo en segundo plano de PS4 (BGFT).</p><ul><li><span class="highlight">Actualización en Segundo Plano (BGFT):</span> Al detectar una nueva versión, el paquete se añade directamente a la cola de Descargas de PS4. Al terminar, basta con cerrar PHStore para que se instale automáticamente.</li><li><span class="highlight">Flujo de Respaldo:</span> Si falla BGFT, pasa automáticamente a la descarga dentro de la app.</li></ul>'],
+                    ar: ['تحسين التحديث PHStore V18 (02.72)', '20.12.2026', '<p>أصبح نظام التحديث التلقائي يعمل عبر أداة التنزيل في الخلفية الخاصة بـ PS4 (BGFT).</p><ul><li><span class="highlight">تحديث في الخلفية (BGFT):</span> عند توفر إصدار جديد يُضاف الحزمة مباشرة إلى قائمة تنزيلات PS4، وعند الانتهاء يكفي إغلاق PHStore ليتم التثبيت تلقائياً.</li><li><span class="highlight">مسار بديل:</span> إذا تعذرت الإضافة إلى BGFT يتم التحويل تلقائياً إلى التنزيل داخل التطبيق.</li></ul>']
+                },
+                v17: {
+                    en: ['PHStore V17 (02.71) Mini Update', '20.12.2026', '<p>Added full cancel-and-delete cleanup support for stalled or paused torrent downloads.</p><ul><li><span class="highlight">Cancel &amp; Delete Button:</span> All queued, downloading, pausing, or paused torrent tasks now show a direct <strong>Cancel &amp; Delete</strong> button to stop and remove partial files from disk.</li><li><span class="highlight">Enhanced Cleanup:</span> Clearing installation files now safely cleans paused, cancelled, failed, and completed torrent jobs as well (active downloads are untouched).</li></ul>'],
+                    'pt-BR': ['PHStore V17 (02.71) Mini Atualização', '20.12.2026', '<p>Adicionado suporte completo para cancelar e limpar downloads torrent travados ou pausados.</p><ul><li><span class="highlight">Botão Cancelar e Excluir:</span> Todos os torrents na fila, baixando ou pausados agora têm um botão direto <strong>Cancelar e Excluir</strong> para interromper e limpar os arquivos do disco.</li><li><span class="highlight">Limpeza Aprimorada:</span> Limpar arquivos de instalação agora remove com segurança tarefas pausadas, canceladas, com erro ou concluídas (sem afetar downloads ativos).</li></ul>'],
+                    es: ['PHStore V17 (02.71) Mini Actualización', '20.12.2026', '<p>Se añadió soporte completo para cancelar y limpiar descargas torrent detenidas o pausadas.</p><ul><li><span class="highlight">Botón Cancelar y Eliminar:</span> Todas las tareas torrent en cola, descargando o pausadas muestran ahora un botón directo <strong>Cancelar y Eliminar</strong> que borra los archivos del disco.</li><li><span class="highlight">Limpieza Mejorada:</span> Al limpiar archivos de instalación también se limpian tareas pausadas, canceladas, fallidas o completadas (sin tocar las activas).</li></ul>'],
+                    ar: ['تحديث مصغر PHStore V17 (02.71)', '20.12.2026', '<p>تمت إضافة دعم الإلغاء والتنظيف الكامل لتنزيلات التورنت المتوقفة أو المعلقة.</p><ul><li><span class="highlight">زر الإلغاء والحذف:</span> يظهر الآن زر <strong>إلغاء وحذف</strong> مباشرة لجميع مهام التورنت لإيقافها وحذف ملفاتها المؤقتة من القرص.</li><li><span class="highlight">تنظيف محسّن:</span> يقوم زر تنظيف ملفات التثبيت أيضاً بتنظيف المهام المعلقة أو الملغاة أو الفاشلة أو المكتملة بأمان (دون المساس بالتنزيلات النشطة).</li></ul>']
+                },
+                v16: {
+                    en: ['PHStore V16 (02.70) Major Update', '20.12.2026', '<p>Our biggest update for PHStore yet! Available via the built-in updater or GitHub Releases.</p><ul><li><span class="highlight">Built-in Torrent Engine:</span> External service setup removed; torrent games download, install automatically, and clean up inside PHStore.</li><li><span class="highlight">BGFT Background Downloads:</span> Direct .pkg links offer both in-app Download and Background Download (BGFT).</li><li><span class="highlight">Featured Strip:</span> Added a horizontal "Featured" section on the home screen.</li><li><span class="highlight">Clean Installation Files:</span> One-click cleanup button on the Downloads screen for leftover .pkg files.</li><li><span class="highlight">Catalog Cleanup &amp; 3,007 New Entries:</span> Removed broken links and moved external torrent entries to the live catalog (20.12.2026).</li></ul><div class="info-box"><p><strong>Note:</strong> ***</p></div>'],
+                    'pt-BR': ['PHStore V16 (02.70) Grande Atualização', '20.12.2026', '<p>Nossa maior atualização para o PHStore! Disponível pelo atualizador integrado ou GitHub Releases.</p><ul><li><span class="highlight">Motor de Torrent Integrado:</span> Configuração externa removida; jogos torrent baixam, instalam e limpam arquivos direto no PHStore.</li><li><span class="highlight">Download em Segundo Plano (BGFT):</span> Links .pkg diretos oferecem download no app e em segundo plano (BGFT).</li><li><span class="highlight">Destaques:</span> Faixa horizontal de Destaques na tela inicial.</li><li><span class="highlight">Limpar Arquivos de Instalação:</span> Botão de limpeza com um clique na tela de Downloads.</li><li><span class="highlight">Limpeza do Catálogo e 3.007 Novos Jogos:</span> Links quebrados removidos e catálogo atualizado (20.12.2026).</li></ul><div class="info-box"><p><strong>Nota:</strong> ***</p></div>'],
+                    es: ['PHStore V16 (02.70) Gran Actualización', '20.12.2026', '<p>¡La actualización más grande de PHStore hasta ahora! Disponible desde el actualizador integrado o GitHub Releases.</p><ul><li><span class="highlight">Motor de Torrent Integrado:</span> Se eliminó la configuración externa; los juegos torrent se descargan, instalan y limpian dentro de PHStore.</li><li><span class="highlight">Descarga en Segundo Plano (BGFT):</span> Los enlaces .pkg directos ofrecen descarga en la app y en segundo plano (BGFT).</li><li><span class="highlight">Destacados:</span> Nueva sección horizontal de Destacados en la pantalla principal.</li><li><span class="highlight">Limpiar Archivos de Instalación:</span> Botón de limpieza con un clic en Descargas.</li><li><span class="highlight">Limpieza del Catálogo y 3.007 Nuevos Títulos:</span> Se limpiaron enlaces rotos y se actualizó el catálogo en vivo (20.12.2026).</li></ul><div class="info-box"><p><strong>Nota:</strong> ***</p></div>'],
+                    ar: ['تحديث ضخم PHStore V16 (02.70)', '20.12.2026', '<p>أضخم تحديث لـ PHStore حتى الآن! متاح عبر المحدّث التلقائي أو GitHub Releases.</p><ul><li><span class="highlight">محرك تورنت مدمج:</span> تم الاستغناء عن الخدمات الخارجية؛ ألعاب التورنت تُنزّل وتُثبّت وتُنظّف تلقائياً داخل PHStore.</li><li><span class="highlight">تنزيل في الخلفية (BGFT):</span> روابط .pkg المباشرة توفر التنزيل داخل التطبيق أو في الخلفية.</li><li><span class="highlight">قسم المميزات:</span> إضافة شريط أفقي للألعاب المميزة في الشاشة الرئيسية.</li><li><span class="highlight">تنظيف ملفات التثبيت:</span> زر بضغطة واحدة لحذف ملفات .pkg المتبقية.</li><li><span class="highlight">تنظيف الكتالوج و3,007 إدخالات جديدة:</span> إزالة الروابط المعطلة وتحديث الكتالوج المباشر (20.12.2026).</li></ul><div class="info-box"><p><strong>ملاحظة:</strong> ***</p></div>']
+                },
+                nov26a: {
+                    en: ['PHStore V2 26.11.2026 Catalog &amp; PHStore Update', 'GAME CATALOG', '<p>Newly added and queued games:</p><ul><li>Uncharted 4<p style="color: green;">Added</p></li><li>God of War Ragnarök (TR subtitles, dubbing coming later)<p style="color: green;">Added</p></li></ul><p>These are the games currently being uploaded!</p>'],
+                    'pt-BR': ['PHStore V2 26.11.2026 Atualização de Catálogo &amp; PHStore', 'CATÁLOGO DE JOGOS', '<p>Jogos recém-adicionados e na fila de upload:</p><ul><li>Uncharted 4<p style="color: green;">Adicionado</p></li><li>God of War Ragnarök (legendas TR, dublagem em breve)<p style="color: green;">Adicionado</p></li></ul><p>Estes são os jogos que estão sendo enviados no momento!</p>'],
+                    es: ['PHStore V2 26.11.2026 Actualización de Catálogo y PHStore', 'CATÁLOGO DE JUEGOS', '<p>Juegos añadidos recientemente y en cola de subida:</p><ul><li>Uncharted 4<p style="color: green;">Añadido</p></li><li>God of War Ragnarök (subtítulos TR, doblaje próximamente)<p style="color: green;">Añadido</p></li></ul><p>¡Estos son los juegos que se están subiendo ahora mismo!</p>'],
+                    ar: ['تحديث الكتالوج وPHStore 26.11.2026', 'كتالوج الألعاب', '<p>الألعاب المضافة حديثاً والتي في قائمة الرفع:</p><ul><li>Uncharted 4<p style="color: green;">تمت الإضافة</p></li><li>God of War Ragnarök (ترجمة تركية، والدبلجة لاحقاً)<p style="color: green;">تمت الإضافة</p></li></ul><p>هذه هي الألعاب التي يتم رفعها حالياً!</p>']
+                },
+                nov26b: {
+                    en: ['PHStore V2 26.11.2026 Catalog &amp; PHStore Update', 'GAME CATALOG', '<p>Newly added and queued games:</p><ul><li>Marvel\'s Spider-Man 1<p style="color: green;">Added</p></li><li>Minecraft<p style="color: green;">Added</p></li><li>The Last Of US 1 &amp; 2 - <p style="color: red;">On upload list</p></li><li>Uncharted 1-4 &amp; spin-off<p style="color: red;">On upload list</p></li><li>Pes 2021 + transfers only<p style="color: red;">On upload list</p></li></ul><p>These are the games currently being uploaded!</p>'],
+                    'pt-BR': ['PHStore V2 26.11.2026 Atualização de Catálogo &amp; PHStore', 'CATÁLOGO DE JOGOS', '<p>Jogos recém-adicionados e na fila de upload:</p><ul><li>Marvel\'s Spider-Man 1<p style="color: green;">Adicionado</p></li><li>Minecraft<p style="color: green;">Adicionado</p></li><li>The Last Of US 1 e 2 - <p style="color: red;">Na lista de upload</p></li><li>Uncharted 1-4 e spin-off<p style="color: red;">Na lista de upload</p></li><li>Pes 2021 + apenas transferências<p style="color: red;">Na lista de upload</p></li></ul><p>Estes são os jogos que estão sendo enviados no momento!</p>'],
+                    es: ['PHStore V2 26.11.2026 Actualización de Catálogo y PHStore', 'CATÁLOGO DE JUEGOS', '<p>Juegos añadidos recientemente y en cola de subida:</p><ul><li>Marvel\'s Spider-Man 1<p style="color: green;">Añadido</p></li><li>Minecraft<p style="color: green;">Añadido</p></li><li>The Last Of US 1 y 2 - <p style="color: red;">En lista de subida</p></li><li>Uncharted 1-4 y spin-off<p style="color: red;">En lista de subida</p></li><li>Pes 2021 + solo fichajes<p style="color: red;">En lista de subida</p></li></ul><p>¡Estos son los juegos que se están subiendo ahora mismo!</p>'],
+                    ar: ['تحديث الكتالوج وPHStore 26.11.2026', 'كتالوج الألعاب', '<p>الألعاب المضافة حديثاً والتي في قائمة الرفع:</p><ul><li>Marvel\'s Spider-Man 1<p style="color: green;">تمت الإضافة</p></li><li>Minecraft<p style="color: green;">تمت الإضافة</p></li><li>The Last Of US 1 و 2 - <p style="color: red;">في قائمة الرفع</p></li><li>Uncharted 1-4 واللعبة الفرعية<p style="color: red;">في قائمة الرفع</p></li><li>Pes 2021 + الانتقالات فقط<p style="color: red;">في قائمة الرفع</p></li></ul><p>هذه هي الألعاب التي يتم رفعها حالياً!</p>']
+                },
+                nov13a: {
+                    en: ['PHStore V2 13.11.2026 Catalog &amp; PHStore Update', 'IMPORTANT NOTICE', '<p>Newly added and queued games:</p><ul><li>GTA 5<p style="color: green;">Added</p></li><li>Crysis 1<p style="color: green;">Added</p></li><li>Hogwarts Legacy Turkish Dub<p style="color: green;">Added</p></li><li>Pes 2021 PH Patch<p style="color: green;">Added</p></li><li>Red Dead Redemption 2 + TR Patch<p style="color: green;">Added</p></li><li>God Of War + TR Patch<p style="color: green;">Added</p></li><li>FC 27<p style="color: green;">Added</p></li><li>Pes27 (PS2toPS4)<p style="color: green;">Added</p></li><li>The Last Of US 1 &amp; 2 - <p style="color: red;">On upload list</p></li><li>Uncharted 1-4 &amp; spin-off<p style="color: red;">On upload list</p></li><li>Pes 2021 + transfers only<p style="color: red;">On upload list</p></li></ul><p>These are the games currently being uploaded!</p>'],
+                    'pt-BR': ['PHStore V2 13.11.2026 Atualização de Catálogo &amp; PHStore', 'AVISO IMPORTANTE', '<p>Jogos recém-adicionados e na fila de upload:</p><ul><li>GTA 5<p style="color: green;">Adicionado</p></li><li>Crysis 1<p style="color: green;">Adicionado</p></li><li>Hogwarts Legacy Dublagem Turca<p style="color: green;">Adicionado</p></li><li>Pes 2021 PH Patch<p style="color: green;">Adicionado</p></li><li>Red Dead Redemption 2 + Patch TR<p style="color: green;">Adicionado</p></li><li>God Of War + Patch TR<p style="color: green;">Adicionado</p></li><li>FC 27<p style="color: green;">Adicionado</p></li><li>Pes27 (PS2toPS4)<p style="color: green;">Adicionado</p></li><li>The Last Of US 1 e 2 - <p style="color: red;">Na lista de upload</p></li><li>Uncharted 1-4 e spin-off<p style="color: red;">Na lista de upload</p></li><li>Pes 2021 + apenas transferências<p style="color: red;">Na lista de upload</p></li></ul><p>Estes são os jogos que estão sendo enviados no momento!</p>'],
+                    es: ['PHStore V2 13.11.2026 Actualización de Catálogo y PHStore', 'AVISO IMPORTANTE', '<p>Juegos añadidos recientemente y en cola de subida:</p><ul><li>GTA 5<p style="color: green;">Añadido</p></li><li>Crysis 1<p style="color: green;">Añadido</p></li><li>Hogwarts Legacy Doblaje Turco<p style="color: green;">Añadido</p></li><li>Pes 2021 PH Patch<p style="color: green;">Añadido</p></li><li>Red Dead Redemption 2 + Parche TR<p style="color: green;">Añadido</p></li><li>God Of War + Parche TR<p style="color: green;">Añadido</p></li><li>FC 27<p style="color: green;">Añadido</p></li><li>Pes27 (PS2toPS4)<p style="color: green;">Añadido</p></li><li>The Last Of US 1 y 2 - <p style="color: red;">En lista de subida</p></li><li>Uncharted 1-4 y spin-off<p style="color: red;">En lista de subida</p></li><li>Pes 2021 + solo fichajes<p style="color: red;">En lista de subida</p></li></ul><p>¡Estos son los juegos que se están subiendo ahora mismo!</p>'],
+                    ar: ['تحديث الكتالوج وPHStore 13.11.2026', 'تنبيه مهم', '<p>الألعاب المضافة حديثاً والتي في قائمة الرفع:</p><ul><li>GTA 5<p style="color: green;">تمت الإضافة</p></li><li>Crysis 1<p style="color: green;">تمت الإضافة</p></li><li>Hogwarts Legacy دبلجة تركية<p style="color: green;">تمت الإضافة</p></li><li>Pes 2021 PH Patch<p style="color: green;">تمت الإضافة</p></li><li>Red Dead Redemption 2 + باتش تركي<p style="color: green;">تمت الإضافة</p></li><li>God Of War + باتش تركي<p style="color: green;">تمت الإضافة</p></li><li>FC 27<p style="color: green;">تمت الإضافة</p></li><li>Pes27 (PS2toPS4)<p style="color: green;">تمت الإضافة</p></li><li>The Last Of US 1 و 2 - <p style="color: red;">في قائمة الرفع</p></li><li>Uncharted 1-4 واللعبة الفرعية<p style="color: red;">في قائمة الرفع</p></li><li>Pes 2021 + الانتقالات فقط<p style="color: red;">في قائمة الرفع</p></li></ul><p>هذه هي الألعاب التي يتم رفعها حالياً!</p>']
+                },
+                nov13b: {
+                    en: ['PHStore V2 13.11.2026 Catalog &amp; PHStore Update', 'IMPORTANT NOTICE', '<p>A new version has been released on GitHub with an in-console auto-update system — please install this version so future updates go smoothly.</p><p>External PKG support added: you can install external direct-link PKGs via the phone bridge flow.</p><p>Within 3–4 updates we aim to fully solve download speeds as well.</p><p>These are the games currently being uploaded!</p>'],
+                    'pt-BR': ['PHStore V2 13.11.2026 Atualização de Catálogo &amp; PHStore', 'AVISO IMPORTANTE', '<p>Uma nova versão saiu no GitHub com sistema de atualização automática no console — instale esta versão para facilitar futuras atualizações.</p><p>Suporte a PKG externo adicionado: você pode instalar PKGs com link direto externo usando a ponte pelo celular.</p><p>Em 3–4 atualizações esperamos resolver totalmente a velocidade de download.</p><p>Estes são os jogos que estão sendo enviados no momento!</p>'],
+                    es: ['PHStore V2 13.11.2026 Actualización de Catálogo y PHStore', 'AVISO IMPORTANTE', '<p>Salió una nueva versión en GitHub con sistema de actualización automática desde la consola — instala esta versión para futuras actualizaciones sin problemas.</p><p>Se añadió soporte para PKG externos mediante enlaces directos.</p><p>En 3–4 actualizaciones esperamos resolver por completo la velocidad de descarga.</p><p>¡Estos son los juegos que se están subiendo ahora mismo!</p>'],
+                    ar: ['تحديث الكتالوج وPHStore 13.11.2026', 'تنبيه مهم', '<p>تم إصدار نسخة جديدة على GitHub مع نظام تحديث تلقائي من داخل الجهاز — يُرجى تثبيت هذا الإصدار لتسهيل التحديثات القادمة.</p><p>تمت إضافة دعم ملفات PKG الخارجية عبر الروابط المباشرة.</p><p>نعمل على تحسين سرعة التنزيل بالكامل خلال التحديثات القادمة.</p><p>هذه هي الألعاب التي يتم رفعها حالياً!</p>']
+                },
+                missing: {
+                    en: ['Missing Games &amp; Current Situation', 'Information', '<p>Hello everyone, I want to transparently share the situation regarding games and download links currently missing from the catalog.</p><p>Hosting direct-link servers carries high bandwidth and storage costs. This is a completely free hobby project so players can access games and patches for free, so I gather publicly shared links into the catalog.</p><p>While I will find a way to share my own Turkish patches, some third-party patch authors asked not to have their free patches listed here, and I respect their request. In the future, with dedicated hosting/CDN, we can expand the patch archive further.</p><div class="info-box"><p><strong>Future Plans &amp; Alternatives:</strong></p><p>I want to add many more games and am exploring alternative hosting and community link pools. Some major titles were removed due to takedowns and take longer to re-upload due to slow upload speeds. Thank you for your patience!</p></div><p><strong>Creators who want their own patches listed can reach out.</strong></p>'],
+                    'pt-BR': ['Jogos Ausentes e Situação Atual', 'Informação', '<p>Olá a todos, quero compartilhar com transparência a situação sobre jogos e links de download que ainda faltam no catálogo.</p><p>Manter servidores para links diretos gera altos custos de tráfego e armazenamento. Este é um projeto hobby totalmente gratuito, por isso reúno links já compartilhados publicamente.</p><p>Respeito o pedido de autores de traduções que preferiram não listar seus arquivos aqui. No futuro, com servidor/CDN próprio, poderemos expandir ainda mais o acervo.</p><div class="info-box"><p><strong>Planos Futuros e Alternativas:</strong></p><p>Quero adicionar muito mais jogos e estou buscando soluções alternativas de hospedagem. Alguns títulos grandes sofreram remoção e levam mais tempo para reenviar devido à velocidade de upload. Obrigado pela compreensão!</p></div><p><strong>Criadores que desejarem adicionar seus próprios patches podem entrar em contato.</strong></p>'],
+                    es: ['Juegos Faltantes y Situación Actual', 'Información', '<p>Hola a todos, quiero compartir con transparencia la situación sobre los juegos y enlaces que faltan en el catálogo.</p><p>Mantener servidores propios para enlaces directos implica altos costos. Este es un proyecto totalmente gratuito, por lo que recopilo enlaces ya compartidos públicamente.</p><p>Respeto la decisión de los creadores de parches que pidieron no listar sus trabajos aquí. En el futuro, con hosting/CDN propio, podremos ampliar aún más el archivo.</p><div class="info-box"><p><strong>Planes Futuros y Alternativas:</strong></p><p>Quiero añadir muchos más juegos y estoy buscando alternativas de alojamiento. Algunos títulos grandes fueron retirados y tardan más en resubirse. ¡Gracias por su paciencia!</p></div><p><strong>Los creadores que quieran incluir sus propios parches pueden ponerse en contacto.</strong></p>'],
+                    ar: ['الألعاب غير الموجودة والوضع الحالي', 'معلومات', '<p>مرحباً بالجميع، أود مشاركة الوضع بشفافية حول الألعاب والروابط غير المتوفرة حالياً في الكتالوج.</p><p>إنشاء خوادم روابط مباشرة يتطلب تكاليف عالية، وهذا المشروع مجاني تماماً كهواية، لذا أجمع الروابط المتاحة للعموم في الكتالوج.</p><p>أحترم رغبة مطوري التعريبات الذين طلبوا عدم إدراج أعمالهم هنا، ومع توفر استضافة خاصة مستقبلاً سنتمكن من توسيع الأرشيف.</p><div class="info-box"><p><strong>الخطط المستقبلية والبدائل:</strong></p><p>أعمل على إضافة المزيد من الألعاب وإيجاد حلول استضافة بديلة. قد يستغرق إعادة رفع بعض الألعاب الكبيرة وقتاً أطول بسبب سرعة الرفع. شكراً لتفهمكم!</p></div><p><strong>يمكن للمطورين الراغبين في إضافة تعريباتهم التواصل معنا.</strong></p>']
+                },
+                v2open: {
+                    en: ['PHStore V2 Launched', 'Update', '<p>Hello players! PHStore V2 is now live. We rebuilt the app from the ground up for a faster, more stable, and sleeker experience.</p><ul><li>New modern user interface (UI)</li><li>Faster catalog loading times</li><li>Improved download manager</li><li>Smoother console navigation</li></ul><p>Your feedback means a lot to us. Happy gaming!</p>'],
+                    'pt-BR': ['PHStore V2 Lançado', 'Atualização', '<p>Olá jogadores! O PHStore V2 está no ar. Refizemos o aplicativo do zero para uma experiência mais rápida, estável e moderna.</p><ul><li>Nova interface moderna (UI)</li><li>Carregamento mais rápido do catálogo</li><li>Gerenciador de downloads aprimorado</li><li>Navegação mais fluida no console</li></ul><p>Seu feedback é muito importante para nós. Bom jogo!</p>'],
+                    es: ['PHStore V2 Lanzado', 'Actualización', '<p>¡Hola jugadores! PHStore V2 ya está disponible. Renovamos la aplicación desde cero para ofrecer una experiencia más rápida, estable y elegante.</p><ul><li>Nueva interfaz de usuario moderna (UI)</li><li>Carga más rápida del catálogo</li><li>Gestor de descargas mejorado</li><li>Navegación más fluida en consola</li></ul><p>Tus comentarios son muy valiosos. ¡Disfruta jugando!</p>'],
+                    ar: ['إطلاق PHStore V2', 'تحديث', '<p>مرحباً باللاعبين! أصبح PHStore V2 متاحاً الآن بتجربة أسرع وأكثر استقراراً وأناقة.</p><ul><li>واجهة مستخدم جديدة وعصرية</li><li>تحميل أسرع للكتالوج</li><li>مدير تنزيلات مطوّر</li><li>تنقل أكثر سلاسة على الجهاز</li></ul><p>ملاحظاتكم تهمنا كثيراً. استمتعوا باللعب!</p>']
+                },
+                nov04: {
+                    en: ['04.11.2026 Announcements Panel Added', 'New', '<p>Announcements panel is now active.</p>'],
+                    'pt-BR': ['04.11.2026 Painel de Anúncios Adicionado', 'Novo', '<p>O painel de anúncios está ativo.</p>'],
+                    es: ['04.11.2026 Panel de Anuncios Añadido', 'Nuevo', '<p>El panel de anuncios ya está activo.</p>'],
+                    ar: ['04.11.2026 تمت إضافة لوحة الإعلانات', 'جديد', '<p>لوحة الإعلانات مفعّلة الآن.</p>']
+                }
+            }
+        };
+
+        const TR_SNAPSHOT = {};
+        document.querySelectorAll('.card[data-card-id]').forEach(function(card) {
+            const id = card.getAttribute('data-card-id');
+            TR_SNAPSHOT[id] = [
+                card.querySelector('.card-title').innerHTML,
+                card.querySelector('.card-date').innerHTML,
+                card.querySelector('.card-body').innerHTML
+            ];
+        });
+
         function setLang(lang) {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('page-title').textContent = I18N.pageTitle[lang] || I18N.pageTitle.tr;
             document.querySelectorAll('.lang-btn').forEach(function(btn) {
                 btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
             });
-            document.querySelectorAll('.lang-panel').forEach(function(panel) {
-                panel.classList.toggle('active', panel.getAttribute('data-lang') === lang);
+            document.querySelectorAll('.card[data-card-id]').forEach(function(card) {
+                const id = card.getAttribute('data-card-id');
+                const entry = lang === 'tr' ? TR_SNAPSHOT[id] : (I18N.cards[id] && I18N.cards[id][lang]) || TR_SNAPSHOT[id];
+                if (!entry) return;
+                card.querySelector('.card-title').innerHTML = entry[0];
+                card.querySelector('.card-date').innerHTML = entry[1];
+                card.querySelector('.card-body').innerHTML = entry[2];
             });
         }
 
-        // Basit bir D-Pad (Yön Tuşları) navigasyon simülasyonu
-        // Homebrew uygulamanızda webview kullanıyorsanız bu script kartlar arasında gezinmeyi sağlar
         document.addEventListener('keydown', function(e) {
             const cards = document.querySelectorAll('.card');
             let currentIndex = -1;
-
-            // Şu an seçili olan kartı bul
-            cards.forEach((card, index) => {
-                if (card.classList.contains('active')) {
-                    currentIndex = index;
-                }
+            cards.forEach(function(card, index) {
+                if (card.classList.contains('active')) currentIndex = index;
             });
-
             if (e.key === 'ArrowDown') {
                 e.preventDefault();
                 if (currentIndex < cards.length - 1) {
-                    if(currentIndex !== -1) cards[currentIndex].classList.remove('active');
+                    if (currentIndex !== -1) cards[currentIndex].classList.remove('active');
                     cards[currentIndex + 1].classList.add('active');
                     cards[currentIndex + 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
             } else if (e.key === 'ArrowUp') {
                 e.preventDefault();
                 if (currentIndex > 0) {
-                    if(currentIndex !== -1) cards[currentIndex].classList.remove('active');
+                    if (currentIndex !== -1) cards[currentIndex].classList.remove('active');
                     cards[currentIndex - 1].classList.add('active');
                     cards[currentIndex - 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
