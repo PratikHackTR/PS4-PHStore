@@ -207,7 +207,22 @@
 
         <div class="announcement-list">
 
-            <div class="card active" data-card-id="v32">
+            <div class="card active" data-card-id="v33">
+                <div class="card-header">
+                    <div class="card-title">PHStore V33 (02.87) — Güncelleme, Temizlik ve Kapak Görseli Düzeltmeleri</div>
+                    <div class="card-date">02.01.2027</div>
+                </div>
+                <div class="card-body">
+                    <p>Kuyruk temizliği sonrası dosya adı kilidi, açılıştaki eksik kapak görselleri ve güncelleme ekranı düzeltildi.</p>
+                    <ul>
+                        <li><span class="highlight">Dosya Adı Kilidi Düzeltmesi:</span> Temizlenmiş/tamamlanmış eski bir kayıt artık aynı dosya adını (ör. PlayTube) yeniden indirmenizi engellemiyor.</li>
+                        <li><span class="highlight">Kapak Görselleri (0x8095f00c):</span> Açılışta yaşanan geçici SSL hatası artık otomatik yeniden deneniyor; boş kalan kapaklar kendiliğinden yükleniyor.</li>
+                        <li><span class="highlight">Güncelleme Butonu &amp; 0x80990088:</span> Hazırlanan güncelleme için doğrudan BGFT kurulumu deneniyor ve PS4 Bildirimler &gt; İndirmeler'de takılı görev varsa (0x80990088) açık mesaj gösteriliyor.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-card-id="v32">
                 <div class="card-header">
                     <div class="card-title">PHStore V32 (02.86) — İndirme Devam Ettirme ve Kurulum Düzeltmeleri</div>
                     <div class="card-date">02.01.2027</div>
@@ -465,6 +480,12 @@
                 ar: 'إعلانات PHStore'
             },
             cards: {
+                v33: {
+                    en: ['PHStore V33 (02.87) — Update, Cleanup & Cover Art Fixes', '02.01.2027', '<p>Fixed filename lock after cleanup, missing boot cover art, and self-update install loop.</p><ul><li><span class="highlight">Filename Lock Fix:</span> Cleared/finished entries no longer block re-downloading the same filename (e.g. PlayTube).</li><li><span class="highlight">Cover Art (0x8095f00c):</span> Boot-time transient SSL errors now auto-retry so covers load reliably.</li><li><span class="highlight">Update Button &amp; 0x80990088:</span> Pressing install now retries BGFT directly and explains stuck Notifications &gt; Downloads tasks clearly.</li></ul>'],
+                    'pt-BR': ['PHStore V33 (02.87) — Correções de Atualização, Limpeza e Capas', '02.01.2027', '<p>Corrigidos bloqueio de nome de arquivo, capas ausentes e loop de atualização.</p><ul><li><span class="highlight">Bloqueio de Arquivo:</span> Registros limpos não bloqueiam mais novos downloads com o mesmo nome.</li><li><span class="highlight">Capas (0x8095f00c):</span> Erros SSL temporários na inicialização agora são tentados novamente automaticamente.</li><li><span class="highlight">Atualização &amp; 0x80990088:</span> O botão tenta instalar via BGFT diretamente e explica tarefas presas em Notificações &gt; Downloads.</li></ul>'],
+                    es: ['PHStore V33 (02.87) — Correcciones de Actualización, Limpieza y Portadas', '02.01.2027', '<p>Se corrigieron el bloqueo de nombres, portadas vacías y bucle de actualización.</p><ul><li><span class="highlight">Bloqueo de Archivo:</span> Las entradas limpiadas ya no impiden volver a descargar el mismo archivo.</li><li><span class="highlight">Portadas (0x8095f00c):</span> Los errores SSL temporales al iniciar ahora se reintentan automáticamente.</li><li><span class="highlight">Actualización &amp; 0x80990088:</span> El botón reintenta BGFT directamente y explica tareas bloqueadas en Notificaciones &gt; Descargas.</li></ul>'],
+                    ar: ['PHStore V33 (02.87) — إصلاحات التحديث والتنظيف وأغلفة الألعاب', '02.01.2027', '<p>تم إصلاح قفل اسم الملف وأغلفة الألعاب الفارغة وحلقة التحديث.</p><ul><li><span class="highlight">قفل اسم الملف:</span> السجلات المنظفة لم تعد تمنع إعادة تنزيل نفس الملف.</li><li><span class="highlight">الأغلفة (0x8095f00c):</span> أخطاء SSL المؤقتة عند التشغيل يُعاد محاولتها تلقائيًا.</li><li><span class="highlight">التحديث و0x80990088:</span> زر التثبيت يعيد محاولة BGFT مباشرةً ويوضح المهام العالقة في الإشعارات &gt; التنزيلات.</li></ul>']
+                },
                 v32: {
                     en: ['PHStore V32 (02.86) — Resume & Install Verification Fixes', '02.01.2027', '<p>Fixed pause/resume progress resets, large package install verification, and catalog links.</p><ul><li><span class="highlight">Pause / Resume Fix:</span> Partial downloads are no longer wiped when a CDN rotates its ETag/If-Range validator or updates expected size.</li><li><span class="highlight">Large Package Install Fix:</span> Fixed false install rejections when a catalog size hint differs slightly from the actual server PKG size (e.g. God of War Ragnarök).</li><li><span class="highlight">Dynamic Host Size Handling:</span> Without a SHA-256 contract, the server file size is trusted instead of failing with a false verification error.</li><li><span class="highlight">Catalog Fixes:</span> PlayTube now uses its direct GitHub release URL; God of War Ragnarök size updated.</li></ul>'],
                     'pt-BR': ['PHStore V32 (02.86) — Correções de Retomada e Instalação', '02.01.2027', '<p>Corrigidos reinícios ao pausar/retomar, verificação de pacotes grandes e links do catálogo.</p><ul><li><span class="highlight">Pausar / Retomar:</span> Downloads parciais não são mais apagados quando o servidor altera o ETag/If-Range ou o tamanho esperado.</li><li><span class="highlight">Instalação de Pacotes Grandes:</span> Corrigida a rejeição quando o tamanho estimado do catálogo difere do arquivo real no servidor.</li><li><span class="highlight">Servidores Dinâmicos:</span> Sem SHA-256, o tamanho real do servidor é aceito em vez de gerar falso erro de verificação.</li><li><span class="highlight">Catálogo:</span> PlayTube atualizado para o link direto do GitHub; tamanho de God of War Ragnarök corrigido.</li></ul>'],
