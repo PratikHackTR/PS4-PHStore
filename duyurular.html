@@ -207,7 +207,23 @@
 
         <div class="announcement-list">
 
-            <div class="card active" data-card-id="v29">
+            <div class="card active" data-card-id="v32">
+                <div class="card-header">
+                    <div class="card-title">PHStore V32 (02.86) — İndirme Devam Ettirme ve Kurulum Düzeltmeleri</div>
+                    <div class="card-date">02.01.2027</div>
+                </div>
+                <div class="card-body">
+                    <p>Duraklatma/devam ettirme sıfırlanmaları, büyük paket kurulum doğrulamaları ve katalog bağlantıları düzeltildi.</p>
+                    <ul>
+                        <li><span class="highlight">Duraklat / Devam Ettir Düzeltmesi:</span> Sunucu doğrulama etiketi (ETag / If-Range) değiştiğinde veya dosya boyutu sonradan güncellendiğinde yarım indirilen dosyanın sıfırlanıp baştan alınması engellendi.</li>
+                        <li><span class="highlight">Büyük Paket Kurulum Doğrulaması:</span> Katalogdaki tahmini boyut bilgisiyle sunucudaki gerçek boyut arasında küçük fark olan oyunlarda (ör. God of War Ragnarök) yaşanan kurulum reddi giderildi.</li>
+                        <li><span class="highlight">Dinamik Bağlantı Boyut Kontrolü:</span> Sağlama toplamı (SHA-256) olmayan dinamik sunucularda (ör. RDR2) gereksiz boyut uyuşmazlığı hatası yerine sunucunun gerçek boyutu esas alınıyor.</li>
+                        <li><span class="highlight">Katalog Düzeltmeleri:</span> PlayTube bağlantısı doğrudan GitHub adresine taşındı; God of War Ragnarök boyut bilgisi güncellendi.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" data-card-id="v29">
                 <div class="card-header">
                     <div class="card-title">PHStore V29 (02.83) — Yeni Dahili İndirme Motoru</div>
                     <div class="card-date">29.12.2026</div>
@@ -449,6 +465,12 @@
                 ar: 'إعلانات PHStore'
             },
             cards: {
+                v32: {
+                    en: ['PHStore V32 (02.86) — Resume & Install Verification Fixes', '02.01.2027', '<p>Fixed pause/resume progress resets, large package install verification, and catalog links.</p><ul><li><span class="highlight">Pause / Resume Fix:</span> Partial downloads are no longer wiped when a CDN rotates its ETag/If-Range validator or updates expected size.</li><li><span class="highlight">Large Package Install Fix:</span> Fixed false install rejections when a catalog size hint differs slightly from the actual server PKG size (e.g. God of War Ragnarök).</li><li><span class="highlight">Dynamic Host Size Handling:</span> Without a SHA-256 contract, the server file size is trusted instead of failing with a false verification error.</li><li><span class="highlight">Catalog Fixes:</span> PlayTube now uses its direct GitHub release URL; God of War Ragnarök size updated.</li></ul>'],
+                    'pt-BR': ['PHStore V32 (02.86) — Correções de Retomada e Instalação', '02.01.2027', '<p>Corrigidos reinícios ao pausar/retomar, verificação de pacotes grandes e links do catálogo.</p><ul><li><span class="highlight">Pausar / Retomar:</span> Downloads parciais não são mais apagados quando o servidor altera o ETag/If-Range ou o tamanho esperado.</li><li><span class="highlight">Instalação de Pacotes Grandes:</span> Corrigida a rejeição quando o tamanho estimado do catálogo difere do arquivo real no servidor.</li><li><span class="highlight">Servidores Dinâmicos:</span> Sem SHA-256, o tamanho real do servidor é aceito em vez de gerar falso erro de verificação.</li><li><span class="highlight">Catálogo:</span> PlayTube atualizado para o link direto do GitHub; tamanho de God of War Ragnarök corrigido.</li></ul>'],
+                    es: ['PHStore V32 (02.86) — Correcciones de Reanudación e Instalación', '02.01.2027', '<p>Se corrigieron los reinicios al pausar/reanudar, la verificación de paquetes grandes y enlaces del catálogo.</p><ul><li><span class="highlight">Pausar / Reanudar:</span> Las descargas parciales ya no se borran cuando el servidor cambia su ETag/If-Range o tamaño esperado.</li><li><span class="highlight">Instalación de Paquetes Grandes:</span> Se corrigió el rechazo cuando el tamaño del catálogo difiere ligeramente del archivo real en el servidor.</li><li><span class="highlight">Servidores Dinámicos:</span> Sin SHA-256, se confía en el tamaño real del servidor en lugar de mostrar un error falso.</li><li><span class="highlight">Catálogo:</span> PlayTube ahora usa su enlace directo de GitHub; tamaño de God of War Ragnarök actualizado.</li></ul>'],
+                    ar: ['PHStore V32 (02.86) — إصلاحات الاستئناف والتحقق من التثبيت', '02.01.2027', '<p>تم إصلاح إعادة التصفير عند الإيقاف المؤقت/الاستئناف والتحقق من تثبيت الحزم الكبيرة وروابط الكتالوج.</p><ul><li><span class="highlight">إصلاح الإيقاف المؤقت والاستئناف:</span> لم تعد الملفات الجزئية تُحذف عند تغيّر ETag/If-Range أو الحجم المتوقع.</li><li><span class="highlight">تثبيت الحزم الكبيرة:</span> إصلاح رفض التثبيت عند وجود فرق بسيط بين الحجم التقديري في الكتالوج والحجم الفعلي على الخادم.</li><li><span class="highlight">الخوادم الديناميكية:</span> عند عدم وجود SHA-256 يتم اعتماد حجم الملف الفعلي من الخادم.</li><li><span class="highlight">تحديث الكتالوج:</span> تحويل رابط PlayTube إلى رابط GitHub المباشر وتصحيح حجم God of War Ragnarök.</li></ul>']
+                },
                 v29: {
                     en: ['PHStore V29 (02.83) — New Built-in Download Engine', '29.12.2026', '<p>PHStore V29 introduces a brand-new built-in download engine built from the ground up.</p><ul><li><span class="highlight">New Ground-Up Engine:</span> Added native in-app link resolution and downloading without needing external helpers.</li><li><span class="highlight">Connection Settings (8 / 16 / 32 / 64):</span> Default connections updated to <strong>16</strong>, with <strong>32</strong> and <strong>64</strong> options added (32 and 64 may cause errors on some sites).</li><li><span class="highlight">5 Languages:</span> Full support for Türkçe, English, Português (BR), Español, and العربية.</li></ul>'],
                     'pt-BR': ['PHStore V29 (02.83) — Novo Motor de Download Integrado', '29.12.2026', '<p>O PHStore V29 traz um novo motor de download integrado, construído do zero.</p><ul><li><span class="highlight">Novo Motor do Zero:</span> Resolução e download nativos dentro do aplicativo, sem depender de ferramentas externas.</li><li><span class="highlight">Configurações de Conexão (8 / 16 / 32 / 64):</span> Padrão atualizado para <strong>16</strong>, com opções de <strong>32</strong> e <strong>64</strong> (32 e 64 podem causar erros em alguns sites).</li><li><span class="highlight">5 Idiomas:</span> Suporte completo para Türkçe, English, Português (BR), Español e العربية.</li></ul>'],
